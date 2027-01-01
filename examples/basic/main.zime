@@ -1,0 +1,21 @@
+package main
+
+import "std/io"
+import "../../zieweb"
+
+func on_js_msg(ucm *WebKitUserContentManager, result *WebKitJavascriptResult, data gpointer) {
+    var msg str = zieweb_get_message(result)
+    io_print("JS -> Zime: ")
+    io_println(msg)
+    zieweb_free_message(msg)
+}
+
+func main(argc i32, argv *str) i32 {
+    var app ZieWeb = zieweb_new("ZieWeb demo", 900, 600)
+    zieweb_set_devtools(&app, true)
+    zieweb_on_message(&app, (GCallback)on_js_msg, nil)
+    var html str = "<h1>ZieWeb</h1><button onclick=\"window.webkit.messageHandlers.zieweb.postMessage('hello from js')\">send</button>"
+    zieweb_load_html(&app, html)
+    zieweb_run(&app)
+    return 0
+}

@@ -1,0 +1,10 @@
+# ZieWeb package manifest.
+name        "zieweb"
+version     "0.1.0"
+description "WebKitGTK WebKit wrapper for Zime"
+license     "MIT"
+repo        "https://github.com/bulba2280/zime-zieweb"
+target      "linux"
+std         "c23"
+ng          "off"
+pkg         "webkit2gtk-4.1"

@@ -1,0 +1,6 @@
+entry   "main.zime"
+out     "build/zieweb-demo"
+target  "linux"
+std     "c23"
+ng      "off"
+pkg     "webkit2gtk-4.1"
